@@ -1,0 +1,72 @@
+/*
+  Neighborhood focus — visual language:
+  - Distant nodes/edges: Advanced Canvas–style blur
+  - Live edge labels (incident to selected node): inverted high-contrast chip
+*/
+
+/* --- Dim (copy AC focus-mode: blur, not tiny opacity) --- */
+.canvas-wrapper.hex-nb-focus-on.hex-nb-has-selection .canvas:has(.canvas-node.hex-focus-hot) .canvas-node:not(.hex-focus-hot),
+.canvas-wrapper.hex-nb-focus-on.hex-nb-has-selection .canvas-node.hex-focus-dim {
+  filter: blur(8px) saturate(0.35) brightness(0.72) !important;
+  opacity: 0.45 !important;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+
+.canvas-wrapper.hex-nb-focus-on.hex-nb-has-selection .canvas:has(.canvas-node.hex-focus-hot) .canvas-edges > g:not(.hex-focus-hot),
+.canvas-wrapper.hex-nb-focus-on.hex-nb-has-selection .canvas-edges > g.hex-focus-dim {
+  filter: blur(8px) !important;
+  opacity: 0.25 !important;
+}
+
+.canvas-wrapper.hex-nb-focus-on.hex-nb-has-selection .canvas:has(.canvas-node.hex-focus-hot) .canvas-path-label-wrapper > .canvas-path-label:not(.hex-focus-hot):not(.hex-focus-edge-live),
+.canvas-wrapper.hex-nb-focus-on.hex-nb-has-selection .canvas-path-label.hex-focus-dim:not(.hex-focus-edge-live) {
+  filter: blur(8px) !important;
+  opacity: 0.2 !important;
+}
+
+.canvas-wrapper.hex-nb-focus-on .canvas-node.hex-focus-hot,
+.canvas-wrapper.hex-nb-focus-on .canvas-edges > g.hex-focus-hot {
+  filter: none !important;
+  opacity: 1 !important;
+  z-index: 5;
+}
+
+.canvas-wrapper.hex-nb-focus-on .canvas-node.hex-focus-seed {
+  box-shadow:
+    0 0 0 2px var(--interactive-accent),
+    0 0 22px color-mix(in srgb, var(--interactive-accent) 55%, transparent);
+  z-index: 6;
+}
+
+.canvas-wrapper.hex-nb-focus-on.hex-nb-has-selection .canvas-node.is-group:not(.hex-focus-hot),
+.canvas-wrapper.hex-nb-focus-on.hex-nb-has-selection .canvas-node[data-node-type="file"]:not(.hex-focus-hot) {
+  filter: blur(10px) saturate(0.25) brightness(0.65) !important;
+  opacity: 0.35 !important;
+}
+
+/* --- Live edge labels: invert bg/text for max contrast --- */
+.canvas-wrapper.hex-nb-focus-on.hex-nb-has-selection .canvas-path-label.hex-focus-edge-live,
+.canvas-wrapper.hex-nb-focus-on.hex-nb-has-selection .canvas-path-label-wrapper.hex-focus-edge-live > .canvas-path-label,
+.canvas-wrapper.hex-nb-focus-on.hex-nb-has-selection .canvas-path-label.hex-focus-hot.hex-focus-edge-live,
+.canvas-wrapper.hex-nb-focus-on.hex-nb-has-selection textarea.canvas-path-label.hex-focus-edge-live {
+  filter: none !important;
+  opacity: 1 !important;
+  background-color: var(--text-normal) !important;
+  color: var(--background-primary) !important;
+  -webkit-text-fill-color: var(--background-primary) !important;
+  border: 1px solid var(--text-normal) !important;
+  border-radius: 4px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 0 1px var(--background-primary), 0 0 12px color-mix(in srgb, var(--text-normal) 35%, transparent);
+  z-index: 8;
+}
+
+/* Neighborhood (non-incident) hot labels: keep sharp but softer than live */
+.canvas-wrapper.hex-nb-focus-on.hex-nb-has-selection .canvas-path-label.hex-focus-hot:not(.hex-focus-edge-live) {
+  filter: none !important;
+  opacity: 1 !important;
+  background-color: var(--background-secondary) !important;
+  color: var(--text-normal) !important;
+  border: 1px solid var(--interactive-accent) !important;
+  font-weight: 600 !important;
+}

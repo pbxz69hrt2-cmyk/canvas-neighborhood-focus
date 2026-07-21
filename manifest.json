@@ -1,0 +1,10 @@
+{
+  "id": "canvas-neighborhood-focus",
+  "name": "Canvas Neighborhood Focus",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Blur distant Canvas nodes and highlight edge labels around the selection.",
+  "author": "pbxz69hrt2-cmyk",
+  "authorUrl": "https://github.com/pbxz69hrt2-cmyk",
+  "isDesktopOnly": false
+}
