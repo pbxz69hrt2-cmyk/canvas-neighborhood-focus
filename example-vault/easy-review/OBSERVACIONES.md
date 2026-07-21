@@ -6,9 +6,12 @@ canvas:
   - "[[Easy-Review.canvas]]"
 ---
 
-# Observaciones — matriz 2×2 (demo)
+# Observaciones — matriz critical–urgent (demo)
 
 Clic en el ID → nodo en [[Easy-Review]]. La **ficha** `obs/ID` tiene el detalle + comentario + Meta Bind.
+
+La cuadrícula **2×2** es una **matriz critical–urgent** (Eisenhower) para **priorizar tareas**:
+urgencia × criticidad del hallazgo.
 
 Esta bóveda es un **ejemplo mínimo** del flujo easy-review para probar
 **Canvas Neighborhood Focus**. Los hallazgos son ficticios (SampleApp).

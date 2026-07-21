@@ -7,8 +7,15 @@ tags:
 # Home — Example vault (easy-review + Neighborhood Focus)
 
 Esta bóveda demuestra el flujo para **revisar resultados de análisis adversariales**:
-matriz 2×2, fichas `obs/`, canvas con relaciones etiquetadas, veredicto por ítem y
-focus de vecindario.
+hallazgos en una **matriz 2×2 critical–urgent** (Eisenhower) para **priorizar tareas**,
+fichas `obs/`, canvas con relaciones etiquetadas, veredicto por ítem y focus de vecindario.
+
+| | **Crítico** | **No crítico** |
+|---|-------------|----------------|
+| **Urgente** | Hacer ahora | Planear / dogfood pronto |
+| **No urgente** | Programar fondo | Descartar o diferir |
+
+Los ejes son **urgencia** × **criticidad** (impacto / integridad), no solo “importante” genérico.
 
 El plugin de este repo (**Canvas Neighborhood Focus**) es solo una pieza. El ejemplo
 **no funciona bien** si faltan los cores y companions de abajo.
@@ -21,7 +28,7 @@ Actívalos en **Ajustes → Plugins principales**:
 
 | Core | Para qué en este flujo |
 |------|-------------------------|
-| **Canvas** | Abrir `Easy-Review.canvas` (el grafo 2×2) |
+| **Canvas** | Abrir `Easy-Review.canvas` (grafo en matriz critical–urgent) |
 | **Properties** | Frontmatter (`EstadoRevision`, tags, `sev`, …) |
 | **Page preview** | Hover sobre `[[wikilinks]]` / deep-links al nodo |
 
@@ -104,7 +111,7 @@ Opcionales útiles: **Canvas Filter** (filtrar nodos por tags), **Tag Wrangler**
 
 ## Tour de 60 segundos
 
-1. [[OBSERVACIONES]] — índice 2×2 con deep-links.
+1. [[OBSERVACIONES]] — índice de la matriz critical–urgent con deep-links.
 2. [[Easy-Review.canvas]] — 8 hallazgos demo + fichas al lado.
 3. `Toggle neighborhood focus` → selecciona **MODE-LIE** → vecinos nítidos, labels vivos.
 4. Ficha [[obs/MODE-LIE]] → cambia el dropdown (Live Preview + Meta Bind).
@@ -119,7 +126,7 @@ example-vault/
   Home.md                     ← estás aquí (setup)
   obs/*.md                    ← fichas + Meta Bind
   easy-review/
-    Easy-Review.canvas        ← grafo 2×2
+    Easy-Review.canvas        ← grafo (matriz critical–urgent)
     Easy-Review.md            ← nota puente
     OBSERVACIONES.md          ← índice
     sync_estado_canvas.py     ← íconos según EstadoRevision
@@ -128,6 +135,6 @@ example-vault/
 ## Notas
 
 - Hallazgos **ficticios** (SampleApp): demuestran el flujo, no son un audit real.
-- El objetivo del ejemplo es recrear el workflow de revisión adversarial (matriz + veredicto + focus), no solo enseñar un blur.
+- El objetivo del ejemplo es recrear el workflow de revisión adversarial (priorización critical–urgent + veredicto + focus), no solo enseñar un blur.
 
 ← Empieza por el canvas: [[Easy-Review.canvas]]

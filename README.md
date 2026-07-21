@@ -50,7 +50,7 @@ To pin a version: BRAT → frozen version → `0.1.0`.
 
 ## Example vault
 
-`example-vault/` recreates an **adversarial / easy-review** workflow (2×2 matrix, `obs/` fichas, labeled edges, review dropdowns, neighborhood focus).
+`example-vault/` recreates an **adversarial / easy-review** workflow: findings laid out on a **2×2 critical–urgent matrix** (Eisenhower-style) to prioritize work, plus `obs/` fichas, labeled edges, review dropdowns, and neighborhood focus.
 
 **This plugin alone is not enough for that demo.** Open `example-vault/Home.md` for the full checklist. Summary:
 
