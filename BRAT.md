@@ -19,3 +19,8 @@ Repo: `https://github.com/pbxz69hrt2-cmyk/canvas-neighborhood-focus`
 6. Testers: BRAT → Check for updates / reinstall.
 
 Current beta tag: `0.1.0`
+
+
+## Example vault
+
+Open `example-vault/` as an Obsidian vault and follow `Home.md` for the minimum setup and a 60s tour of the easy-review demo canvas.

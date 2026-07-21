@@ -46,6 +46,27 @@ To pin a version: BRAT → frozen version → `0.1.0`.
 - **Degree (hops)** — `1` = direct neighbors only
 - **Keep containing groups** — keep group frames that contain hot nodes
 
+
+
+## Example vault
+
+A minimal Obsidian vault that mirrors an **easy-review** workflow (2×2 matrix, `obs/` fichas, labeled edges):
+
+```text
+example-vault/
+  Home.md                 # minimum setup + 60s tour
+  easy-review/
+    Easy-Review.canvas
+    OBSERVACIONES.md
+    obs/*.md
+```
+
+1. Obsidian → **Open folder as vault** → `example-vault/`.
+2. Install this plugin via BRAT (see above).
+3. Follow [[Home]] inside the vault.
+
+Optional companions: **Meta Bind**, **Advanced Canvas** (deep links `[[Easy-Review#ID]]`).
+
 ## Requirements
 
 - Obsidian `1.5.0+`

@@ -1,0 +1,258 @@
+{
+	"nodes": [
+		{
+			"id": "g-urgente_critico",
+			"type": "group",
+			"x": 0,
+			"y": 0,
+			"width": 820,
+			"height": 840,
+			"label": "Urgente · Crítico (2)"
+		},
+		{
+			"id": "SAVE-RACE",
+			"type": "text",
+			"text": "⏳ **SAVE-RACE** · P0\nAutosave can overwrite a newer session\n\n**Estado** ⏳ `pendiente`\n_Urgente · Crítico_\n\nTwo save timers race. The older write can win and resurrect deleted turns.\n\n→ Ficha [[obs/SAVE-RACE]]",
+			"x": 24,
+			"y": 80,
+			"width": 460,
+			"height": 320,
+			"color": "1"
+		},
+		{
+			"id": "file-SAVE-RACE",
+			"type": "file",
+			"file": "obs/SAVE-RACE.md",
+			"x": 508,
+			"y": 80,
+			"width": 300,
+			"height": 320
+		},
+		{
+			"id": "MODE-LIE",
+			"type": "text",
+			"text": "⏳ **MODE-LIE** · P0\nOnboarding promises Local Max; binary does not\n\n**Estado** ⏳ `pendiente`\n_Urgente · Crítico_\n\nWelcome text teaches a privacy contract the runtime does not enforce.\n\n→ Ficha [[obs/MODE-LIE]]",
+			"x": 24,
+			"y": 440,
+			"width": 460,
+			"height": 320,
+			"color": "1"
+		},
+		{
+			"id": "file-MODE-LIE",
+			"type": "file",
+			"file": "obs/MODE-LIE.md",
+			"x": 508,
+			"y": 440,
+			"width": 300,
+			"height": 320
+		},
+		{
+			"id": "g-urgente_no_critico",
+			"type": "group",
+			"x": 900,
+			"y": 0,
+			"width": 820,
+			"height": 840,
+			"label": "Urgente · No crítico (2)"
+		},
+		{
+			"id": "UI-GHOST",
+			"type": "text",
+			"text": "⏳ **UI-GHOST** · P1\nMode chip vanishes after toggle\n\n**Estado** ⏳ `pendiente`\n_Urgente · No crítico_\n\nAfter pressing L the status chip disappears, so the user cannot verify mode.\n\n→ Ficha [[obs/UI-GHOST]]",
+			"x": 924,
+			"y": 80,
+			"width": 460,
+			"height": 320,
+			"color": "2"
+		},
+		{
+			"id": "file-UI-GHOST",
+			"type": "file",
+			"file": "obs/UI-GHOST.md",
+			"x": 1408,
+			"y": 80,
+			"width": 300,
+			"height": 320
+		},
+		{
+			"id": "TIP-STALE",
+			"type": "text",
+			"text": "⏳ **TIP-STALE** · P1\nF1 tooltips describe an older product\n\n**Estado** ⏳ `pendiente`\n_Urgente · No crítico_\n\nHelp text sells fewer features than the binary has, so discovery fails.\n\n→ Ficha [[obs/TIP-STALE]]",
+			"x": 924,
+			"y": 440,
+			"width": 460,
+			"height": 320,
+			"color": "2"
+		},
+		{
+			"id": "file-TIP-STALE",
+			"type": "file",
+			"file": "obs/TIP-STALE.md",
+			"x": 1408,
+			"y": 440,
+			"width": 300,
+			"height": 320
+		},
+		{
+			"id": "g-no_urgente_critico",
+			"type": "group",
+			"x": 1800,
+			"y": 0,
+			"width": 820,
+			"height": 840,
+			"label": "No urgente · Crítico (2)"
+		},
+		{
+			"id": "PORT-GAP",
+			"type": "text",
+			"text": "⏳ **PORT-GAP** · P1\nUIPort has zero adapters\n\n**Estado** ⏳ `pendiente`\n_No urgente · Crítico_\n\nArchitecture docs claim hexagonal UIPort; nothing implements it.\n\n→ Ficha [[obs/PORT-GAP]]",
+			"x": 1824,
+			"y": 80,
+			"width": 460,
+			"height": 320,
+			"color": "3"
+		},
+		{
+			"id": "file-PORT-GAP",
+			"type": "file",
+			"file": "obs/PORT-GAP.md",
+			"x": 2308,
+			"y": 80,
+			"width": 300,
+			"height": 320
+		},
+		{
+			"id": "DOC-DRIFT",
+			"type": "text",
+			"text": "⏳ **DOC-DRIFT** · P1\nREADME paths do not match the package\n\n**Estado** ⏳ `pendiente`\n_No urgente · Crítico_\n\nOps docs point to removed entrypoints; first-run friction is high.\n\n→ Ficha [[obs/DOC-DRIFT]]",
+			"x": 1824,
+			"y": 440,
+			"width": 460,
+			"height": 320,
+			"color": "3"
+		},
+		{
+			"id": "file-DOC-DRIFT",
+			"type": "file",
+			"file": "obs/DOC-DRIFT.md",
+			"x": 2308,
+			"y": 440,
+			"width": 300,
+			"height": 320
+		},
+		{
+			"id": "g-no_urgente_no_critico",
+			"type": "group",
+			"x": 2700,
+			"y": 0,
+			"width": 820,
+			"height": 840,
+			"label": "No urgente · No crítico (2)"
+		},
+		{
+			"id": "COLOR-NIT",
+			"type": "text",
+			"text": "⏳ **COLOR-NIT** · P2\nPicker shows costs users asked to hide\n\n**Estado** ⏳ `pendiente`\n_No urgente · No crítico_\n\nModel picker still flashes CLP hints contrary to closed UX decision.\n\n→ Ficha [[obs/COLOR-NIT]]",
+			"x": 2724,
+			"y": 80,
+			"width": 460,
+			"height": 320,
+			"color": "4"
+		},
+		{
+			"id": "file-COLOR-NIT",
+			"type": "file",
+			"file": "obs/COLOR-NIT.md",
+			"x": 3208,
+			"y": 80,
+			"width": 300,
+			"height": 320
+		},
+		{
+			"id": "LABEL-LONG",
+			"type": "text",
+			"text": "⏳ **LABEL-LONG** · P2\nEdge labels truncate at small zoom\n\n**Estado** ⏳ `pendiente`\n_No urgente · No crítico_\n\nRelationship labels become unreadable when zoomed out for overview.\n\n→ Ficha [[obs/LABEL-LONG]]",
+			"x": 2724,
+			"y": 440,
+			"width": 460,
+			"height": 320,
+			"color": "4"
+		},
+		{
+			"id": "file-LABEL-LONG",
+			"type": "file",
+			"file": "obs/LABEL-LONG.md",
+			"x": 3208,
+			"y": 440,
+			"width": 300,
+			"height": 320
+		}
+	],
+	"edges": [
+		{
+			"id": "rel-000",
+			"fromNode": "SAVE-RACE",
+			"fromSide": "left",
+			"toNode": "MODE-LIE",
+			"toSide": "left",
+			"label": "mismo síntoma"
+		},
+		{
+			"id": "rel-001",
+			"fromNode": "MODE-LIE",
+			"fromSide": "top",
+			"toNode": "UI-GHOST",
+			"toSide": "bottom",
+			"label": "causa/efecto"
+		},
+		{
+			"id": "rel-002",
+			"fromNode": "UI-GHOST",
+			"fromSide": "right",
+			"toNode": "TIP-STALE",
+			"toSide": "right",
+			"label": "familia UX"
+		},
+		{
+			"id": "rel-003",
+			"fromNode": "PORT-GAP",
+			"fromSide": "bottom",
+			"toNode": "SAVE-RACE",
+			"toSide": "top",
+			"label": "composición rota"
+		},
+		{
+			"id": "rel-004",
+			"fromNode": "DOC-DRIFT",
+			"fromSide": "bottom",
+			"toNode": "TIP-STALE",
+			"toSide": "top",
+			"label": "docs vs producto"
+		},
+		{
+			"id": "rel-005",
+			"fromNode": "COLOR-NIT",
+			"fromSide": "right",
+			"toNode": "LABEL-LONG",
+			"toSide": "right",
+			"label": "pulido"
+		},
+		{
+			"id": "rel-006",
+			"fromNode": "LABEL-LONG",
+			"fromSide": "bottom",
+			"toNode": "DOC-DRIFT",
+			"toSide": "top",
+			"label": "descubribilidad"
+		},
+		{
+			"id": "rel-007",
+			"fromNode": "MODE-LIE",
+			"fromSide": "bottom",
+			"toNode": "DOC-DRIFT",
+			"toSide": "top",
+			"label": "promesa falsa"
+		}
+	]
+}

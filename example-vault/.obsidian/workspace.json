@@ -1,0 +1,33 @@
+{
+  "main": {
+    "id": "main",
+    "type": "split",
+    "children": [
+      {
+        "id": "leaf-home",
+        "type": "leaf",
+        "state": {
+          "type": "markdown",
+          "state": { "file": "Home.md", "mode": "source", "source": false }
+        }
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "left",
+    "type": "split",
+    "children": [
+      {
+        "id": "file-explorer",
+        "type": "leaf",
+        "state": { "type": "file-explorer", "state": {} }
+      }
+    ],
+    "direction": "horizontal",
+    "width": 280
+  },
+  "right": { "id": "right", "type": "split", "children": [], "direction": "horizontal", "width": 300 },
+  "active": "leaf-home",
+  "lastOpenFiles": ["Home.md", "easy-review/Easy-Review.canvas", "easy-review/OBSERVACIONES.md"]
+}
