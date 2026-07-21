@@ -4,64 +4,130 @@ tags:
   - setup
 ---
 
-# Home — Canvas Neighborhood Focus (example vault)
+# Home — Example vault (easy-review + Neighborhood Focus)
 
-Bóveda **mínima** para probar el plugin con el mismo patrón que un *easy-review*:
-matriz 2×2, fichas `obs/`, canvas con edges etiquetados y (opcional) Meta Bind.
+Esta bóveda demuestra el flujo para **revisar resultados de análisis adversariales**:
+matriz 2×2, fichas `obs/`, canvas con relaciones etiquetadas, veredicto por ítem y
+focus de vecindario.
 
-## Setup mínimo (obligatorio)
+El plugin de este repo (**Canvas Neighborhood Focus**) es solo una pieza. El ejemplo
+**no funciona bien** si faltan los cores y companions de abajo.
 
-1. **Obsidian 1.5+** (Canvas core activado).
-2. Abre **esta carpeta** como vault: `example-vault/` (File → Open folder as vault).
-3. Instala el plugin en modo beta con **BRAT**:
-   - Community plugins → instala **BRAT**
-   - Comando: `BRAT: Add a beta plugin for testing`
-   - URL: `https://github.com/pbxz69hrt2-cmyk/canvas-neighborhood-focus`
-   - Activa **Canvas Neighborhood Focus**
-4. Abre [[easy-review/Easy-Review.canvas|Easy-Review.canvas]].
-5. Comando: `Toggle neighborhood focus` → selecciona una tarjeta de texto.
-6. Debe verse blur fuera del vecindario e **labels invertidos** en los edges del nodo.
+---
 
-Sin BRAT (manual): copia `main.js` + `manifest.json` + `styles.css` del
-[release](https://github.com/pbxz69hrt2-cmyk/canvas-neighborhood-focus/releases)
-a `.obsidian/plugins/canvas-neighborhood-focus/` y recarga Obsidian.
+## 1. Plugins core de Obsidian (obligatorios para el ejemplo)
 
-## Setup recomendado (como easy-review completo)
+Actívalos en **Ajustes → Plugins principales**:
+
+| Core | Para qué en este flujo |
+|------|-------------------------|
+| **Canvas** | Abrir `Easy-Review.canvas` (el grafo 2×2) |
+| **Properties** | Frontmatter (`EstadoRevision`, tags, `sev`, …) |
+| **Page preview** | Hover sobre `[[wikilinks]]` / deep-links al nodo |
+
+Además (no es un “plugin”, es modo de editor):
+
+| Ajuste | Dónde | Para qué |
+|--------|-------|----------|
+| **Live Preview** | Ajustes → Editor → *Default editing mode* → **Live Preview** | El **dropdown** de Meta Bind solo se usa bien en Live Preview (no en Source puro) |
+
+Sin Canvas no hay grafo. Sin Properties el frontmatter es opaco. Sin Live Preview el selector de estado se degrada.
+
+---
+
+## 2. Este plugin (repo) — revisión visual del grafo
+
+| Plugin | Instalación | Para qué |
+|--------|-------------|----------|
+| **Canvas Neighborhood Focus** | [BRAT](https://github.com/TfTHacker/obsidian42-brat) → Add beta plugin → `https://github.com/pbxz69hrt2-cmyk/canvas-neighborhood-focus` | Blur fuera del vecindario; **labels invertidos** en edges del nodo seleccionado |
+
+Comando: `Toggle neighborhood focus` → selecciona una tarjeta de texto en el canvas.
+
+---
+
+## 3. Automatización (necesarios para el loop ficha → canvas)
+
+| Plugin / dep | Para qué |
+|--------------|----------|
+| **Meta Bind** (`obsidian-meta-bind-plugin`) | Dropdown en cada `obs/*.md` → escribe `EstadoRevision` en frontmatter |
+| **Shell Commands** (`obsidian-shellcommands`) | Al guardar una ficha, dispara `sync_estado_canvas.py` y refresca íconos ⏳✅❌ en el canvas |
+| **Python 3** en el PATH del sistema | Lo exige el script de sync (no es plugin de Obsidian) |
+
+Sin Meta Bind puedes editar YAML a mano. Sin Shell Commands + Python puedes correr:
+
+```bash
+python3 easy-review/sync_estado_canvas.py
+```
+
+desde la **raíz de esta bóveda** (`example-vault/`).
+
+Plantilla Shell Commands (evento `file-content-modified`, debounce), adaptando la ruta:
+
+```bash
+case "{{event_file_path}}" in
+  *obs/*.md)
+    /usr/bin/python3 "{{vault_path}}/easy-review/sync_estado_canvas.py"
+    ;;
+esac
+```
+
+---
+
+## 4. Mejoras de interfaz (fuertemente recomendadas)
 
 | Plugin | Para qué |
 |--------|----------|
-| **Canvas Neighborhood Focus** | Blur de vecindario + labels vivos *(este plugin)* |
-| **Meta Bind** | Dropdown `EstadoRevision` en cada `obs/*.md` |
-| **Advanced Canvas** | Deep-link `[[Easy-Review#ID]]` al nodo |
+| **Advanced Canvas** | Deep-link `[[Easy-Review#ID]]` al nodo; export/slides; edges más usables |
+| **Enhanced Canvas** | Pulido UX del canvas (navegación / edición más cómoda en grafos densos) |
+| **Colored Tags** (o equivalente de tags coloreados) | Distinguir de un vistazo `#sev/P0`, `#urgente`, `#area/…` en fichas e índice |
 
-Opcional: **Canvas Filter** (filtrar por tags).  
-Evita activar **Canvas Connect** *dynamic anchors* si quieres conservar anclas laterales en la misma columna.
+Opcionales útiles: **Canvas Filter** (filtrar nodos por tags), **Tag Wrangler** (renombrar/fusionar taxonomía `area/*`).
+
+**Evita** *Canvas Connect → dynamic anchors* si quieres conservar anclas laterales en la misma columna.
+
+> Si usas **Focus Mode** de Advanced Canvas a la vez que Neighborhood Focus, AC vuelve a difuminar los destinos. Déjalo off mientras pruebas este plugin.
+
+---
+
+## 5. Checklist rápido
+
+- [ ] Vault abierto = carpeta `example-vault/`
+- [ ] Core: Canvas, Properties, Page preview
+- [ ] Editor: Live Preview
+- [ ] BRAT → Canvas Neighborhood Focus activo
+- [ ] Meta Bind activo (dropdown en fichas)
+- [ ] Shell Commands + `python3` (o sync manual)
+- [ ] (Rec.) Advanced Canvas, Enhanced Canvas, Colored Tags
+- [ ] Abrir [[Easy-Review.canvas]] → toggle focus → clic en **MODE-LIE**
+
+---
 
 ## Tour de 60 segundos
 
 1. [[OBSERVACIONES]] — índice 2×2 con deep-links.
-2. [[Easy-Review.canvas]] — 8 hallazgos demo (2 por cuadrante) + fichas al lado.
-3. Selecciona **MODE-LIE** → vecinos y labels (`causa/efecto`, `mismo síntoma`, …) quedan nítidos; el resto se atenúa.
-4. Abre una ficha, p. ej. [[obs/MODE-LIE]], cambia el dropdown Meta Bind (si lo instalaste).
-5. (Opcional) `python3 easy-review/sync_estado_canvas.py` desde la raíz de esta bóveda para refrescar íconos del canvas.
+2. [[Easy-Review.canvas]] — 8 hallazgos demo + fichas al lado.
+3. `Toggle neighborhood focus` → selecciona **MODE-LIE** → vecinos nítidos, labels vivos.
+4. Ficha [[obs/MODE-LIE]] → cambia el dropdown (Live Preview + Meta Bind).
+5. Confirma que el ícono del canvas se actualiza (Shell Commands o sync manual).
+
+---
 
 ## Mapa de archivos
 
 ```text
 example-vault/
-  Home.md                 ← estás aquí
+  Home.md                     ← estás aquí (setup)
+  obs/*.md                    ← fichas + Meta Bind
   easy-review/
-    Easy-Review.canvas    ← grafo 2×2
-    Easy-Review.md        ← nota puente
-    OBSERVACIONES.md      ← índice
-    obs/*.md                  ← fichas + Meta Bind
-    sync_estado_canvas.py ← íconos según EstadoRevision
+    Easy-Review.canvas        ← grafo 2×2
+    Easy-Review.md            ← nota puente
+    OBSERVACIONES.md          ← índice
+    sync_estado_canvas.py     ← íconos según EstadoRevision
 ```
 
 ## Notas
 
-- Los hallazgos son **ficticios** (SampleApp); sirven para demostrar el flujo, no son un audit real.
-- El canvas del plugin en producción puede ser mucho más grande; aquí cabe en una vista sin scroll infinito.
-- Para imprimir/PDF: Advanced Canvas → *Wrap in slide* (carta) → export image, o exporta el markdown.
+- Hallazgos **ficticios** (SampleApp): demuestran el flujo, no son un audit real.
+- El objetivo del ejemplo es recrear el workflow de revisión adversarial (matriz + veredicto + focus), no solo enseñar un blur.
 
 ← Empieza por el canvas: [[Easy-Review.canvas]]

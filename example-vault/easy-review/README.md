@@ -5,7 +5,7 @@ tags:
 
 # easy-review (demo)
 
-Patrón mínimo de revisión:
+Patrón mínimo de revisión adversarial:
 
 | Pieza | Rol |
 |-------|-----|
@@ -13,4 +13,4 @@ Patrón mínimo de revisión:
 | [[OBSERVACIONES]] | Lista 2×2 con `[[Easy-Review#ID]]` |
 | `../obs/*.md` | Detalle + `EstadoRevision` (Meta Bind) |
 
-Setup: [[Home]].
+**Setup completo (cores + automation + UI):** [[Home]].

@@ -4,5 +4,7 @@
   "newFileFolderPath": "obs",
   "attachmentFolderPath": "easy-review",
   "showLineNumber": false,
-  "strictLineBreaks": false
+  "strictLineBreaks": false,
+  "livePreview": true,
+  "defaultViewMode": "preview"
 }

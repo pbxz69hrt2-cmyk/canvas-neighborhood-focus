@@ -8,6 +8,7 @@
   "outgoing-link": true,
   "tag-pane": true,
   "page-preview": true,
+  "properties": true,
   "daily-notes": false,
   "templates": false,
   "note-composer": true,

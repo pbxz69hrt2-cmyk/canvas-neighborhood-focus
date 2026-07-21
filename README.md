@@ -50,27 +50,62 @@ To pin a version: BRAT → frozen version → `0.1.0`.
 
 ## Example vault
 
-A minimal Obsidian vault that mirrors an **easy-review** workflow (2×2 matrix, `obs/` fichas, labeled edges):
+`example-vault/` recreates an **adversarial / easy-review** workflow (2×2 matrix, `obs/` fichas, labeled edges, review dropdowns, neighborhood focus).
+
+**This plugin alone is not enough for that demo.** Open `example-vault/Home.md` for the full checklist. Summary:
+
+### Core Obsidian (required for the example)
+
+| Core / setting | Role |
+| --- | --- |
+| **Canvas** | The review graph |
+| **Properties** | Frontmatter (`EstadoRevision`, tags, …) |
+| **Page preview** | Hover previews on wikilinks |
+| **Live Preview** (Editor → default editing mode) | Meta Bind dropdowns work properly |
+
+### This plugin
+
+| Plugin | Role |
+| --- | --- |
+| **Canvas Neighborhood Focus** (this repo, via BRAT) | Soft-focus neighborhood + inverted live edge labels |
+
+### Automation (required for ficha → canvas loop)
+
+| Dependency | Role |
+| --- | --- |
+| **Meta Bind** | Dropdown writes `EstadoRevision` |
+| **Shell Commands** | Runs `sync_estado_canvas.py` on ficha save |
+| **Python 3** on the host | Required by the sync script |
+
+### UI improvements (recommended)
+
+| Plugin | Role |
+| --- | --- |
+| **Advanced Canvas** | `[[Easy-Review#ID]]` deep links, richer edges/export |
+| **Enhanced Canvas** | Canvas UX polish on dense boards |
+| **Colored Tags** | Visual tag taxonomy (`sev/P0`, `urgente`, …) |
 
 ```text
 example-vault/
-  Home.md                 # minimum setup + 60s tour
+  Home.md                 # full setup (Spanish) + 60s tour
+  obs/*.md                # review fichas
   easy-review/
     Easy-Review.canvas
     OBSERVACIONES.md
-    obs/*.md
+    sync_estado_canvas.py
 ```
 
 1. Obsidian → **Open folder as vault** → `example-vault/`.
-2. Install this plugin via BRAT (see above).
-3. Follow [[Home]] inside the vault.
-
-Optional companions: **Meta Bind**, **Advanced Canvas** (deep links `[[Easy-Review#ID]]`).
+2. Enable the core plugins / Live Preview above.
+3. Install companions + this plugin (BRAT).
+4. Follow `Home.md`.
 
 ## Requirements
 
 - Obsidian `1.5.0+`
-- Works with core Canvas; compatible with Advanced Canvas focus styling
+- Core **Canvas** (always). For the example vault, also **Properties**, **Page preview**, and editor **Live Preview**.
+- Example automation: **Meta Bind**, **Shell Commands**, host **Python 3**.
+- Example UI: **Advanced Canvas**, **Enhanced Canvas**, **Colored Tags** (recommended).
 
 ## Privacy
 

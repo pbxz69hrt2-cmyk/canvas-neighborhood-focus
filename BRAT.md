@@ -23,4 +23,8 @@ Current beta tag: `0.1.0`
 
 ## Example vault
 
-Open `example-vault/` as an Obsidian vault and follow `Home.md` for the minimum setup and a 60s tour of the easy-review demo canvas.
+Open `example-vault/` as a vault and read **`Home.md`** first.
+
+The demo needs Obsidian **core** Canvas + Properties + Page preview, editor **Live Preview**,
+**Meta Bind** + **Shell Commands** (+ **Python 3**) for automation, and preferably
+**Advanced Canvas** / **Enhanced Canvas** / **Colored Tags** for UI — in addition to this plugin.
